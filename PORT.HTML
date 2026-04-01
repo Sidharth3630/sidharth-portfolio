@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sidharth H Kumar | AI/ML Engineer | Portfolio</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #05050a;
+      font-family: 'Inter', sans-serif;
+      color: #eef2ff;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* animated gradient background */
+    .gradient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: radial-gradient(circle at 20% 30%, rgba(45, 25, 85, 0.7), rgba(5, 5, 15, 0.98));
+      animation: subtleShift 12s ease infinite;
+      background-size: 200% 200%;
+    }
+    @keyframes subtleShift {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+    .noise {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.08;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f0f1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8b5cf6;
+      border-radius: 10px;
+    }
+
+    /* navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1rem 0 2rem;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+      backdrop-filter: blur(8px);
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #c084fc, #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      transition: all 0.3s;
+    }
+    .logo:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0 0 8px rgba(139,92,246,0.4));
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: #cbd5e6;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 0.95rem;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #a78bfa, #60a5fa);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .nav-links a:hover {
+      color: #c4b5fd;
+      transform: translateY(-2px);
+    }
+
+    /* hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      padding: 3rem 0 2rem;
+    }
+    .hero-content {
+      flex: 1;
+      animation: fadeUp 0.8s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .badge {
+      background: rgba(139, 92, 246, 0.2);
+      backdrop-filter: blur(6px);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      margin-bottom: 1.5rem;
+      transition: 0.2s;
+    }
+    .badge:hover {
+      border-color: #a78bfa;
+      transform: translateX(5px);
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(to right, #ffffff, #c4b5fd, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      background: none;
+      -webkit-background-clip: unset;
+      color: #a78bfa;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #b9c3db;
+      max-width: 550px;
+      margin: 1rem 0 1.8rem;
+    }
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .contact-chip {
+      background: #11101a;
+      border-radius: 40px;
+      padding: 0.5rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      border: 1px solid #2d2a3e;
+      transition: all 0.25s;
+      cursor: pointer;
+      text-decoration: none;
+      color: #eef2ff;
+    }
+    .contact-chip i {
+      color: #a78bfa;
+      width: 18px;
+    }
+    .contact-chip:hover {
+      border-color: #a78bfa;
+      transform: translateY(-3px);
+      background: #1f1b38;
+      box-shadow: 0 8px 20px -8px rgba(139,92,246,0.3);
+    }
+    .hero-right {
+      flex: 0.8;
+      display: flex;
+      justify-content: center;
+    }
+    .avatar-circle {
+      width: 220px;
+      height: 220px;
+      background: linear-gradient(145deg, #2a2442, #0e0c18);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.5), 0 0 0 3px rgba(139,92,246,0.3);
+      transition: 0.3s;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    .avatar-circle i {
+      font-size: 7rem;
+      color: #a78bfa;
+      text-shadow: 0 0 12px #8b5cf6;
+    }
+
+    /* sections */
+    .section {
+      margin: 5rem 0;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title i {
+      color: #a78bfa;
+      font-size: 1.8rem;
+    }
+    .title-line {
+      height: 3px;
+      width: 50px;
+      background: linear-gradient(90deg, #a78bfa, transparent);
+      border-radius: 4px;
+    }
+
+    /* skills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .skill-tag {
+      background: rgba(139, 92, 246, 0.12);
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .skill-tag:hover {
+      background: #8b5cf633;
+      transform: scale(1.02) translateY(-2px);
+      border-color: #a78bfa;
+      box-shadow: 0 4px 12px rgba(139,92,246,0.2);
+    }
+
+    /* cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.8rem;
+    }
+    .project-card, .cert-card, .degree-card {
+      background: rgba(18, 16, 32, 0.65);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 1.5rem;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+    .project-card:hover, .cert-card:hover, .degree-card:hover {
+      transform: translateY(-8px);
+      border-color: #a78bfa;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6), 0 0 0 1px rgba(139,92,246,0.3);
+      background: rgba(32, 28, 58, 0.85);
+    }
+    .card-icon {
+      font-size: 2.2rem;
+      color: #a78bfa;
+      margin-bottom: 1rem;
+      transition: 0.2s;
+    }
+    .project-card:hover .card-icon,
+    .degree-card:hover .card-icon {
+      transform: scale(1.05);
+    }
+    .project-card h3, .cert-card h3, .degree-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .tech-badge {
+      background: #1f1c30;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 1rem;
+      color: #c4b5fd;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .card-link i {
+      transition: transform 0.2s;
+    }
+    .card-link:hover i {
+      transform: translateX(6px);
+    }
+    .cert-detail {
+      font-size: 0.85rem;
+      color: #b9c3db;
+      margin-top: 0.5rem;
+      border-top: 1px dashed rgba(139,92,246,0.3);
+      padding-top: 0.8rem;
+    }
+    .issuer {
+      display: inline-block;
+      background: rgba(139,92,246,0.2);
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      margin-top: 0.5rem;
+    }
+
+    /* experience */
+    .exp-item {
+      background: rgba(18, 16, 32, 0.5);
+      border-left: 3px solid #8b5cf6;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.5rem;
+      border-radius: 20px;
+      transition: 0.25s;
+    }
+    .exp-item:hover {
+      background: rgba(32, 28, 52, 0.6);
+      transform: translateX(6px);
+      border-left-width: 5px;
+    }
+    .exp-item h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+    .exp-date {
+      font-size: 0.8rem;
+      color: #9ca3cf;
+      margin: 0.3rem 0 0.6rem;
+    }
+    .edu-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      border-bottom: 1px dashed #2a2742;
+      padding: 1rem 0;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 4rem;
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+      color: #7e8aa8;
+      font-size: 0.85rem;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .social-links a {
+      color: #b9c3db;
+      font-size: 1.3rem;
+      transition: 0.2s;
+    }
+    .social-links a:hover {
+      color: #a78bfa;
+      transform: translateY(-4px) scale(1.1);
+    }
+
+    /* certificate showcase badges */
+    .honor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #2a1e4a, #1a1438);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 760px) {
+      .hero h1 { font-size: 2.4rem; }
+      .navbar { flex-direction: column; align-items: flex-start; }
+      .nav-links { gap: 1rem; }
+      .container { padding: 1.2rem; }
+      .section-title { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="gradient-bg"></div>
+<div class="noise"></div>
+
+<div class="container">
+  <div class="navbar">
+    <div class="logo">SIDHARTH<span style="color:#c084fc">.dev</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#degrees">Degrees</a>
+    </div>
+  </div>
+
+  <div class="hero" id="about">
+    <div class="hero-content">
+      <div class="badge"><i class="fas fa-microchip"></i> AI/ML Trainee | R&D | Software Developer</div>
+      <h1>Building intelligent <span>systems</span><br>for real-world impact</h1>
+      <p>MCA graduate specialized in Deep Learning, Computer Vision, and scalable ML pipelines. Passionate about R&D, pushing boundaries in AI and software development. Let's turn data into decisions.</p>
+      <div class="contact-info">
+        <a href="https://github.com/Sidharth3630" target="_blank" class="contact-chip"><i class="fab fa-github"></i> sidharth3630</a>
+        <a href="https://www.linkedin.com/in/sidharth-h-kumar/" target="_blank" class="contact-chip"><i class="fab fa-linkedin"></i> sidharth-h-kumar</a>
+        <div class="contact-chip"><i class="fas fa-envelope"></i> sidharth3630@gmail.com</div>
+        <div class="contact-chip"><i class="fas fa-phone-alt"></i> +91-7306464356</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="avatar-circle">
+        <i class="fas fa-brain"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="skills">
+    <div class="section-title">
+      <i class="fas fa-code"></i> Technical Arsenal
+      <div class="title-line"></div>
+    </div>
+    <div class="skills-grid">
+      <span class="skill-tag">Python</span> <span class="skill-tag">Machine Learning</span> <span class="skill-tag">Deep Learning (CNN/RNN)</span>
+      <span class="skill-tag">TensorFlow / Keras</span> <span class="skill-tag">OpenCV</span> <span class="skill-tag">Computer Vision</span>
+      <span class="skill-tag">Pandas / NumPy</span> <span class="skill-tag">Scikit-learn</span> <span class="skill-tag">EDA & Feature Engineering</span>
+      <span class="skill-tag">Power BI</span> <span class="skill-tag">SQL / SQLite</span> <span class="skill-tag">Django</span>
+      <span class="skill-tag">Git / GitHub</span> <span class="skill-tag">R&D Methodologies</span> <span class="skill-tag">YOLO</span>
+    </div>
+  </div>
+
+  <div class="section" id="projects">
+    <div class="section-title">
+      <i class="fas fa-microchip"></i> Featured Projects
+      <div class="title-line"></div>
+    </div>
+    <div class="card-grid">
+      <a href="https://github.com/Sidharth3630/Gesture-Controlled-Virtual-Mouse-main" target="_blank" class="project-card">
+        <div class="card-icon"><i class="fas fa-hand-peace"></i></div>
+        <h3>Gesture-Controlled Virtual Mouse</h3>
+        <p>AI-powered hand gesture control & voice assistance. Real-time cursor navigation using computer vision.</p>
+        <div class="project-tech"><span class="tech-badge">OpenCV</span><span class="tech-badge">MediaPipe</span><span class="tech-badge">Python</span></div>
+        <div class="card-link">Explore on GitHub <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="https://github.com/Sidharth3630/Titanic-Survival-prediction-with-Pythton" target="_blank" class="project-card">
+        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Titanic Survival Prediction</h3>
+        <p>ML pipeline: EDA, feature engineering, model comparison (Random Forest, SVM, Logistic Regression).</p>
+        <div class="project-tech"><span class="tech-badge">Pandas</span><span class="tech-badge">Scikit-learn</span><span class="tech-badge">Matplotlib</span></div>
+        <div class="card-link">View Repository <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="https://github.com/Sidharth3630/SONAR-Rock-vs-Mine-Prediction-with-Python" target="_blank" class="project-card">
+        <div class="card-icon"><i class="fas fa-water"></i></div>
+        <h3>SONAR Rock vs Mine Prediction</h3>
+        <p>Supervised ML model to classify SONAR signals as rock or mine — R&D application in defense.</p>
+        <div class="project-tech"><span class="tech-badge">Logistic Regression</span><span class="tech-badge">NumPy</span></div>
+        <div class="card-link">GitHub Repo <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="https://github.com/Sidharth3630/Breast-cancer" target="_blank" class="project-card">
+        <div class="card-icon"><i class="fas fa-heartbeat"></i></div>
+        <h3>Breast Cancer Prediction</h3>
+        <p>Malignant vs Benign classification using Wisconsin Dataset. Medical AI and model interpretability.</p>
+        <div class="project-tech"><span class="tech-badge">SVM</span><span class="tech-badge">KNN</span><span class="tech-badge">Scikit-learn</span></div>
+        <div class="card-link">View on GitHub <i class="fas fa-arrow-right"></i></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="section" id="experience">
+    <div class="section-title">
+      <i class="fas fa-briefcase"></i> Professional Experience
+      <div class="title-line"></div>
+    </div>
+    <div class="exp-item">
+      <h3>Python Data Science & ML/AI Intern</h3>
+      <div class="exp-date"><i class="far fa-calendar-alt"></i> Luminar Technolab | July 2025 – Present</div>
+      <ul style="margin-left: 1.2rem; margin-top: 8px; color: #cbd5e6;">
+        <li>Engineered ML models (classification, regression, clustering) with Scikit-learn, improving predictive accuracy by 18%.</li>
+        <li>Led feature engineering and EDA on large datasets, extracting actionable insights for business stakeholders.</li>
+        <li>Developed real-time computer vision prototypes using OpenCV and CNN architectures.</li>
+        <li>Created interactive Power BI dashboards, enabling data-driven decisions across teams.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- EDUCATION SECTION with detailed degree info -->
+  <div class="section" id="education">
+    <div class="section-title">
+      <i class="fas fa-graduation-cap"></i> Academic Background
+      <div class="title-line"></div>
+    </div>
+    <div style="background: rgba(12, 10, 24, 0.6); border-radius: 28px; padding: 1.5rem;">
+      <div class="edu-row"><strong>🎓 Master of Computer Applications (MCA)</strong> <span>CGPA: 7.28/10</span></div>
+      <div style="color:#b9c3db; font-size:0.95rem; margin-left: 0.5rem; margin-bottom: 1rem;">Mar Thoma Institute of Information Technology, Kollam | 2023 – 2025 
+        <span class="honor-badge" style="margin-left: 12px;"><i class="fas fa-trophy"></i> First Class</span>
+      </div>
+      <div class="edu-row"><strong>📘 Bachelor of Science in Computer Science</strong> <span>CGPA: 7.27/10</span></div>
+      <div style="color:#b9c3db; font-size:0.95rem; margin-left: 0.5rem; margin-bottom: 1rem;">University Institute of Technology, Thiruvananthapuram, Kerala | 2020 – 2023
+        <span class="honor-badge" style="margin-left: 12px;"><i class="fas fa-certificate"></i> B Grade</span>
+      </div>
+      <div class="edu-row"><strong>📖 Higher Secondary (Science)</strong> <span>CGPA: 7.66/10</span></div>
+      <div style="color:#b9c3db; font-size:0.95rem; margin-left: 0.5rem;">GHSS Venjaramoodu, Thiruvananthapuram, Kerala | 2018 – 2020</div>
+      <div class="edu-row"><strong>📜 High School(SSLC)</strong> <span>CGPA: 8.9/10</span></div>
+      <div style="color:#b9c3db; font-size:0.95rem; margin-left: 0.5rem;">GHSS Venjaramoodu, Thiruvananthapuram, Kerala | 2017 – 2018</div>
+        
+        
+    </div>
+  </div>
+
+  <!-- DEGREE CERTIFICATES SHOWCASE (Bachelor's + MCA) -->
+  <div class="section" id="degrees">
+    <div class="section-title">
+      <i class="fas fa-scroll"></i> Official Degree Certificates
+      <div class="title-line"></div>
+    </div>
+    <div class="card-grid">
+      <div class="degree-card">
+        <div class="card-icon"><i class="fas fa-university"></i></div>
+        <h3>Bachelor of Science<br><span style="font-size: 0.9rem;">Computer Science</span></h3>
+        <p><strong>University of Kerala</strong> — Awarded October 2023</p>
+        <div class="cert-detail">
+          <i class="fas fa-check-circle" style="color:#22c55e;"></i> Grade: B | CGPA 7.27/10    
+          <span class="issuer"><i class="fas fa-calendar-alt"></i> Conferred: October 09, 2023</span>
+          <span class="issuer"><i class="fas fa-id-card"></i> Reg. No: 32020956040</span>
+        </div>
+        <div class="card-link" style="cursor: pointer;" onclick="alert('📜 Bachelor of Science Certificate - University of Kerala | Awarded Oct 2023\nGrade: B | CGPA 7.27/10')">
+          View Credential <i class="fas fa-external-link-alt"></i>
+        </div>
+      </div>
+
+      <div class="degree-card">
+        <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Master of Computer Applications<br><span style="font-size: 0.9rem;">(MCA)</span></h3>
+        <p><strong>University of Kerala</strong> — Awarded July 2025</p>
+        <div class="cert-detail">
+          <i class="fas fa-star" style="color:#fbbf24;"></i> First Class | CGPA 7.28/10<br>
+          <span class="issuer"><i class="fas fa-calendar-alt"></i> Conferred: July 2025</span>
+          <span class="issuer"><i class="fas fa-trophy"></i> Reg, No: 95523455052</span>
+        </div>
+        <div class="card-link" style="cursor: pointer;" onclick="alert('🎓 Master of Computer Applications (MCA) - University of Kerala\nFirst Class | July 2025\nCGPA: 7.28/10')">
+          View Certificate <i class="fas fa-external-link-alt"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATES SECTION (professional certifications) -->
+  <div class="section" id="certificates">
+    <div class="section-title">
+      <i class="fas fa-award"></i> Professional Certifications
+      <div class="title-line"></div>
+    </div>
+    <div class="card-grid">
+      <div class="cert-card"><i class="fab fa-python" style="font-size: 2rem; color:#6c8cd9;"></i><h3>Python Programming</h3><p>Infosys Springboard — Core Python, OOP, file handling, problem solving.</p><div class="issuer"><i class="fas fa-building"></i> Infosys Springboard</div></div>
+      <div class="cert-card"><i class="fab fa-html5" style="font-size: 2rem; color:#e06c9f;"></i><h3>Advanced HTML</h3><p>Semantic markup, responsive design, forms, and modern HTML5.</p><div class="issuer"><i class="fas fa-building"></i> Infosys Springboard</div></div>
+      <div class="cert-card"><i class="fab fa-django" style="font-size: 2rem; color:#44b78b;"></i><h3>Django Web Development</h3><p>Models, views, authentication, full-stack integration (5-day intensive).</p><div class="issuer"><i class="fas fa-chalkboard"></i> Edure</div></div>
+      <div class="cert-card"><i class="fas fa-code" style="font-size: 2rem; color:#6c9eff;"></i><h3>Python (Basic) - HackerRank</h3><p>Certified proficiency in Python fundamentals & coding challenges.</p><div class="issuer"><i class="fab fa-hackerrank"></i> HackerRank</div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="social-links">
+      <a href="https://github.com/Sidharth3630" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/sidharth-h-kumar/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="mailto:sidharth3630@gmail.com"><i class="fas fa-envelope"></i></a>
+    </div>
+    <p>© 2025 Sidharth H Kumar — AI/ML Engineer | R&D Driven</p>
+    <p style="margin-top: 0.8rem; font-size: 0.7rem;"><i class="fas fa-chart-line"></i> Transforming data into intelligent systems — open to Software Developer, AI/ML & R&D roles.</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href').substring(1);
+      const targetElement = document.getElementById(targetId);
+      if(targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
